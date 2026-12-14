@@ -49,7 +49,9 @@ describe('in production', function () {
         'divergent hostname' => [['success' => true, 'hostname' => 'attacker.example.com']],
         'Google test key hostname' => [['success' => true, 'hostname' => 'testkey.google.com']],
         'missing hostname' => [['success' => true]],
+        'boolean hostname' => [['success' => true, 'hostname' => true]],
         'unsuccessful response' => [['success' => false, 'hostname' => 'necso.example.com']],
+        'response without success' => [['hostname' => 'necso.example.com']],
         'empty response' => [[]],
     ]);
 
