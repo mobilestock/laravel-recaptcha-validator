@@ -12,7 +12,7 @@ class ReCaptchaValidatorServiceProvider extends ServiceProvider
 {
     public function boot()
     {
-        Request::macro('validateCaptcha', function (string $captchaSecret): void {
+        Request::macro('validateCaptcha', function (string $captchaSecret, string $expectedHostname): void {
             if (!App::isProduction()) {
                 return;
             }
@@ -23,7 +23,12 @@ class ReCaptchaValidatorServiceProvider extends ServiceProvider
                 'response' => $data['captcha_token'],
             ])->json();
 
-            if (empty($response) || !$response['success']) {
+            if (
+                empty($response) ||
+                empty($response['success']) ||
+                empty($expectedHostname) ||
+                ($response['hostname'] ?? null) !== $expectedHostname
+            ) {
                 throw new BadRequestHttpException('Por favor, realize a verificação do reCAPTCHA corretamente!');
             }
         });
